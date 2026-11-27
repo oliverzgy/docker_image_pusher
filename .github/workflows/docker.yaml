@@ -37,7 +37,18 @@ jobs:
         # 如果空间还是不够用，可以把以下开启，清理出更多空间
         # remove-android: 'true'
         # remove-codeql: 'true'
-        build-mount-path: '/var/lib'
+        build-mount-path: '/var/lib/docker/'
+
+    # Current runners use the containerd image store (/var/lib/containerd on the
+    # tiny root FS). Bind-mount it onto the big build volume so pulls don't ENOSPC.
+    - name: Redirect containerd storage to build volume
+      run: |
+        sudo systemctl stop docker.socket docker || true
+        sudo systemctl stop containerd || true
+        sudo mkdir -p /var/lib/docker/containerd
+        sudo mount --bind /var/lib/docker/containerd /var/lib/containerd
+        sudo systemctl start containerd || true
+        sudo systemctl start docker || true
 
     - name: Restart docker
       run: sudo service docker restart
