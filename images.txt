@@ -1,9 +1,9 @@
 traefik:v3.7
 odoo:20
-bunkerity/bunkerweb:1.6.18
-bunkerity/bunkerweb-autoconf:1.6.18
-bunkerity/bunkerweb-scheduler:1.6.18
-bunkerity/bunkerweb-ui:1.6.18
+bunkerity/bunkerweb:1.6.20
+bunkerity/bunkerweb-autoconf:1.6.20
+bunkerity/bunkerweb-scheduler:1.6.20
+bunkerity/bunkerweb-ui:1.6.20
 mongo:latest
 odoo:19
 metabase/metabase:v0.57.x
